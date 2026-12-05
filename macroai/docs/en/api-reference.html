@@ -56,6 +56,7 @@
         <a href="#image-recognition" class="toc-h2">Image Recognition</a>
 <a href="#ocr" class="toc-h2">OCR</a>
 <a href="#mouse" class="toc-h2">Mouse</a>
+  <a href="#click-confirmation" class="toc-h3">Click Confirmation</a>
 <a href="#keyboard" class="toc-h2">Keyboard</a>
 <a href="#screen" class="toc-h2">Screen</a>
 <a href="#wait" class="toc-h2">Wait</a>
@@ -105,7 +106,8 @@ image_wait_all(tmpl, timeout?, region?, threshold?, interval?, transform_policy?
 - <code>.width</code>, <code>.height</code> (number) — match dimensions
 - <code>.confidence</code> (number) — confidence score
 - <code>.rect</code> (table) — <code>{left, top, width, height}</code>
-- <code>.template_name</code> (string) — the matched template filename (basename only, no path. Useful in multi-template search to identify which template matched)</p>
+- <code>.template_name</code> (string) — the matched template filename (basename only, no path. Useful in multi-template search to identify which template matched)
+- <code>.confirmed</code> (boolean | nil) — click-confirmation result, written by the generated code of a "Find &amp; Click" node after it hits: <code>true</code> = the judge area changed, <code>false</code> = wait timed out, <code>nil</code> = confirmation not enabled (multiple clicks, "click all matches", or wait set to 0). <strong>Does not affect <code>.success</code></strong>, which still only reports whether the image was found</p>
 <p><strong>Example:</strong></p>
 <pre><code class="language-lua">local r = image_find(&quot;login_btn.png&quot;, {100, 200, 800, 600}, 0.8)
 if r and r.success then
@@ -226,6 +228,35 @@ mouse_move(100, 200)                 -- move to (100,200)
 mouse_drag(100, 100, 500, 300)       -- drag from (100,100) to (500,300)
 mouse_scroll(3)                      -- scroll down 3 clicks
 </code></pre>
+<h3 id="click-confirmation">Click Confirmation</h3>
+<pre><code>mouse_click_confirm(x, y, timeout?, region?, threshold?) -&gt; boolean
+</code></pre>
+<p>Clicks and then waits for the screen to change, so the script can tell whether the click took effect. Built for "the click opens a dialog / flips a page / switches screens" cases: it moves on as soon as the screen changes instead of always waiting a fixed delay.</p>
+<p><strong>Parameters:</strong>
+- <code>x</code>, <code>y</code> (number) — screen coordinates to click
+- <code>timeout</code> (number, optional) — how long to wait for a screen change, in seconds, default <code>2.0</code>
+- <code>region</code> (table, optional) — judge area <code>{left, top, width, height}</code>; when omitted, a 400×400 area centered on the click point is used, clamped to the run area
+- <code>threshold</code> (number, optional) — frame-difference threshold, default <code>0.10</code>. Frame difference = mean absolute grayscale difference ÷ 255, range 0~1; lower = more sensitive</p>
+<p><strong>Return Value:</strong>
+- <code>true</code> — the judge area changed by at least the threshold (click took effect)
+- <code>false</code> — no change before timing out (also returned when the anchor frame cannot be captured or arguments are invalid)</p>
+<p><strong>Notes:</strong>
+- An "anchor frame" of the judge area is captured before clicking; afterwards it is sampled every 50 ms and compared using the <strong>maximum</strong> frame difference inside the wait window, returning as soon as the threshold is reached
+- The click itself does not draw the 🔴 click marker; in foreground mode the cursor is moved to the target point before the anchor frame is captured
+- A timeout writes a log line with the maximum frame difference and the threshold, which helps when the threshold is set too high</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-lua">if mouse_click_confirm(500, 300, 3.0) then
+    log(&quot;Click took effect&quot;)
+else
+    log(&quot;No change within 3s — the click may have missed&quot;)
+end
+
+-- Custom judge area: only watch this rectangle
+local ok = mouse_click_confirm(500, 300, 2.0, {450, 250, 100, 100})
+if not ok then
+    log(&quot;Dialog never appeared&quot;)
+end
+</code></pre>
 <hr />
 <h2 id="keyboard">Keyboard</h2>
 <pre><code>key_press(key) -&gt; void
@@ -322,8 +353,8 @@ local rt = getRegion(&quot;dialog&quot;)            -- {left, top, width, height
 local eff = getRegion()                   -- default search area
 local px, py = to_runtime_point(500, 300) -- convert to runtime coordinates
 
-local res = findImage(&quot;btn&quot;)              -- click a fixed spot 40px to the right of the image
-if res.found then
+local res = image_find(&quot;btn.png&quot;)         -- click a fixed spot 40px to the right of the image
+if res and res.success then
     local ox, oy = scale_offset(40, 0)    -- design 40px -&gt; current runtime pixels
     mouse_click(res.center_x + ox, res.center_y + oy, &quot;left&quot;, 1)
 end

@@ -56,6 +56,7 @@
         <a href="#图像识别" class="toc-h2">图像识别</a>
 <a href="#ocr" class="toc-h2">OCR</a>
 <a href="#鼠标" class="toc-h2">鼠标</a>
+  <a href="#点击生效确认" class="toc-h3">点击生效确认</a>
 <a href="#键盘" class="toc-h2">键盘</a>
 <a href="#屏幕" class="toc-h2">屏幕</a>
 <a href="#等待" class="toc-h2">等待</a>
@@ -105,7 +106,8 @@ image_wait_all(tmpl, timeout?, region?, threshold?, interval?, transform_policy?
 - <code>.width</code>, <code>.height</code> (number) — 匹配区域尺寸
 - <code>.confidence</code> (number) — 置信度
 - <code>.rect</code> (table) — <code>{left, top, width, height}</code>
-- <code>.template_name</code> (string) — 匹配成功的模板文件名（仅含文件名，不含路径。多图查找时可判断哪个模板匹配上）</p>
+- <code>.template_name</code> (string) — 匹配成功的模板文件名（仅含文件名，不含路径。多图查找时可判断哪个模板匹配上）
+- <code>.confirmed</code> (boolean | nil) — 点击生效确认结果，由「查找并点击」节点的生成代码在命中后写入：<code>true</code> 判定区画面已变化、<code>false</code> 等待超时、<code>nil</code> 未启用确认（多击、「点击全部匹配」或等待为 0）。<strong>不影响 <code>.success</code></strong>，后者仍只表示是否找到图像</p>
 <p><strong>示例：</strong></p>
 <pre><code class="language-lua">local r = image_find(&quot;login_btn.png&quot;, {100, 200, 800, 600}, 0.8)
 if r and r.success then
@@ -225,6 +227,35 @@ mouse_move(100, 200)               -- 移动到 (100,200)
 mouse_drag(100, 100, 500, 300)     -- 从 (100,100) 拖拽到 (500,300)
 mouse_scroll(3)                    -- 向下滚动 3 格
 </code></pre>
+<h3 id="点击生效确认">点击生效确认</h3>
+<pre><code>mouse_click_confirm(x, y, timeout?, region?, threshold?) -&gt; boolean
+</code></pre>
+<p>点击并等待界面发生变化，用于判断这次点击是否生效。适合"点完会弹窗、翻页、切界面"的场景：界面一变就进入下一步，不必固定空等。</p>
+<p><strong>参数说明：</strong>
+- <code>x</code>, <code>y</code> (number) — 要点击的屏幕坐标
+- <code>timeout</code> (number, 可选) — 等待界面变化的超时秒数，默认 <code>2.0</code>
+- <code>region</code> (table, 可选) — 判定区 <code>{left, top, width, height}</code>；不传则以点击点为中心取 400×400，并收缩到运行区域内
+- <code>threshold</code> (number, 可选) — 帧差阈值，默认 <code>0.10</code>。帧差 = 判定区灰度绝对差均值 ÷ 255，范围 0~1，越小越灵敏</p>
+<p><strong>返回值：</strong>
+- <code>true</code> — 判定区画面变化达到阈值（点击已生效）
+- <code>false</code> — 超时仍无变化（含锚定帧截取失败、参数无效）</p>
+<p><strong>说明：</strong>
+- 点击前先截一张判定区「锚定帧」，点击后每 50 ms 采样一次，用等待窗口内的<strong>最大</strong>帧差与阈值比较；一达标立即返回
+- 点击本身不画 🔴 点击标记；前台模式会先把光标移到目标点再取锚定帧
+- 超时会写一条日志，含最大帧差与阈值，便于排查阈值是否偏高</p>
+<p><strong>示例：</strong></p>
+<pre><code class="language-lua">if mouse_click_confirm(500, 300, 3.0) then
+    log(&quot;点击已生效&quot;)
+else
+    log(&quot;3 秒内界面没变，这次点击可能没落在有效位置&quot;)
+end
+
+-- 指定判定区：只关心这块区域的变化
+local ok = mouse_click_confirm(500, 300, 2.0, {450, 250, 100, 100})
+if not ok then
+    log(&quot;弹窗没出现&quot;)
+end
+</code></pre>
 <hr />
 <h2 id="键盘">键盘</h2>
 <pre><code>key_press(key) -&gt; void
@@ -320,8 +351,8 @@ local rt = getRegion(&quot;dialog&quot;)           -- {left, top, width, height}
 local eff = getRegion()                  -- 默认搜索区域
 local pt_x, pt_y = to_runtime_point(500, 300)  -- 转换为运行区域坐标
 
-local res = findImage(&quot;btn&quot;)                    -- 点击图像右侧 40px 的固定位置
-if res.found then
+local res = image_find(&quot;btn.png&quot;)               -- 点击图像右侧 40px 的固定位置
+if res and res.success then
     local ox, oy = scale_offset(40, 0)          -- 设计 40px → 当前运行区域实际像素
     mouse_click(res.center_x + ox, res.center_y + oy, &quot;left&quot;, 1)
 end

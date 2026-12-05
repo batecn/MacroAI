@@ -60,7 +60,7 @@
   <a href="#23-step-1-calibrate-the-run-area" class="toc-h3">2.3 Step 1: Calibrate the Run Area</a>
   <a href="#24-step-2-fill-in-personalized-config" class="toc-h3">2.4 Step 2: Fill in Personalized Config</a>
   <a href="#25-run-the-script" class="toc-h3">2.5 Run the Script</a>
-<a href="#3-config-completeness-indicator" class="toc-h2">3. Config Completeness Indicator</a>
+<a href="#3-run-status-prompts" class="toc-h2">3. Run Status Prompts</a>
 <a href="#4-log-panel" class="toc-h2">4. Log Panel</a>
 <a href="#5-floating-control-panel" class="toc-h2">5. Floating Control Panel</a>
   <a href="#task-zone-status-wall-to-do-button" class="toc-h3">Task Zone: Status Wall & To-Do Button</a>
@@ -87,28 +87,34 @@
 <p>What is a distribution package? A special project package exported by designers. When imported, it locks into Run mode — you only need to focus on the configuration required to run the script.</p>
 </blockquote>
 <h3 id="22-run-mode-interface">2.2 Run Mode Interface</h3>
-<p>After importing a distribution package, you'll see the streamlined Run mode interface with three main areas:</p>
-<pre><code>┌── ① Project Info (collapsible) ──────────────────┐
-│  📁 Project Name                                  │
-│  Design Resolution: 1920×1080  Strategy: Uniform  │
-│  ───────────────────────────────────────────────  │
-│  Description: Auto-match game board, click        │
-│  identical patterns. Customizable avatar &amp; name.  │
-└────────────────────────────────────────────────────┘
+<p>After importing a distribution package, you'll see the streamlined Run mode interface: a top band, configuration cards, and a bottom log panel.</p>
+<pre><code>┌── Top band: Idle / Running / Stopped + status   [▶ Start Idle Run] ─┐
 
-┌── ② Area Calibration (always visible) ────────┐
-│  🖥 Run Area: ── Not Calibrated ──  [ Calibrate ]│
-│  🖥 Design Area: 1920×1080 (reference)           │
-│  Coordinate Strategy: Uniform (auto-adapt)       │
-└──────────────────────────────────────────────────┘
+┌── ① Project Info ────────────────────────────────────┐
+│  📁 Project Name                                      │
+│  Design Resolution: 1920×1080  Strategy: Uniform     │
+└──────────────────────────────────────────────────────┘
 
-┌── ③ Personalized Config (collapsible) ────────┐
-│  ⚠️ Nickname: Using default                      │
-│  ✅ Avatar: Set                                   │
-│  ❌ Signature: Not set                            │
-└──────────────────────────────────────────────────┘
+┌── ② Run Area (expanded before runs, collapsible) ────┐
+│  Run Area: ── Not Calibrated ──                       │
+│  [ Calibrate Run Area ]  [ Auto-Recognize ]  [ + Add ]│
+│  Area library switcher / reference image (if any)    │
+└──────────────────────────────────────────────────────┘
+
+┌── ③ Parameter Settings ──────────────────────────────┐
+│  ⚠️ Nickname: Using default                          │
+│  ✅ Avatar: Set                                       │
+│  ❌ Signature: Not set                                │
+└──────────────────────────────────────────────────────┘
+
+┌── Project Description (collapsed row) ──────────────┐
+│  Auto-match game board and click identical patterns. │
+└──────────────────────────────────────────────────────┘
+
+┌── Run Log (collapsible bottom panel) ───────────────┐
+└──────────────────────────────────────────────────────┘
 </code></pre>
-<p>The toolbar provides Run/Stop, Background/Foreground mode, and log level controls.</p>
+<p>The toolbar provides the <strong>🔧 Design Mode / 🏃 Run Mode</strong> switch buttons, Run/Stop, and Record Script. Background/Foreground, log level, and Click Marker are in the <strong>Run(R)</strong> menu.</p>
 <h3 id="23-step-1-calibrate-the-run-area">2.3 Step 1: Calibrate the Run Area</h3>
 <p>Calibration is the <strong>first step</strong> — it ensures the script's operations match your screen:</p>
 <ol>
@@ -153,35 +159,39 @@
 <p>Once configured, click <strong>▶ Run</strong> (or press <code>F5</code>) to execute the script. Click <strong>■ Stop</strong> (or press <code>Shift+F5</code>) to terminate at any time.</p>
 <p>During execution, the log panel at the bottom auto-expands to show progress and results.</p>
 <hr />
-<h2 id="3-config-completeness-indicator">3. Config Completeness Indicator</h2>
-<p>The indicator on the toolbar shows your configuration status at a glance:</p>
+<h2 id="3-run-status-prompts">3. Run Status Prompts</h2>
+<p>Status is shown via <strong>card title badges</strong> (the standalone toolbar indicator has been removed):</p>
 <table>
 <thead>
 <tr>
-<th>Status</th>
+<th>Location</th>
+<th>Prompt</th>
 <th>Meaning</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>🟢 <strong>Ready to run</strong></td>
-<td>All config done + area calibrated</td>
-<td>Just run</td>
+<td>Run Area card title</td>
+<td><strong>· Needs Calibration</strong></td>
+<td>Run area not calibrated, or the calibration box is off-screen</td>
+<td>Click <strong>[ Calibrate Run Area ]</strong> in the card</td>
 </tr>
 <tr>
-<td>🟡 <strong>X items using defaults</strong></td>
-<td>Some config not personalized, but area is calibrated</td>
-<td>Can run, consider completing</td>
+<td>Parameter Settings card title</td>
+<td><strong>· N defaults</strong></td>
+<td>Some config still uses the designer's default values</td>
+<td>Fill in your own values; you can still run without doing so</td>
 </tr>
 <tr>
-<td>🔴 <strong>Area needs calibration</strong></td>
-<td>Run area not yet calibrated</td>
-<td>Must calibrate first</td>
+<td>Top band status capsule</td>
+<td>Idle / Running / Stopped</td>
+<td>Current run state, elapsed time, and run summary</td>
+<td><strong>[▶ Start Idle Run]</strong> in the top band starts one immediately</td>
 </tr>
 </tbody>
 </table>
-<p>Click the indicator to expand a detailed checklist. Click [Jump] to navigate directly to any pending item.</p>
+<p>Only prompts that need your attention or carry information are shown; when everything is ready, there is no row of meaningless green labels.</p>
 <hr />
 <h2 id="4-log-panel">4. Log Panel</h2>
 <p>The run log appears in a collapsible panel at the bottom:</p>
@@ -190,7 +200,7 @@
 <li><strong>Running</strong>: panel auto-expands, logs stream in real-time</li>
 <li><strong>Finished</strong>: last state is preserved, you can manually collapse it</li>
 </ul>
-<p>The <strong>🐞 Simple Debug</strong> dropdown on the toolbar controls log verbosity:</p>
+<p>Menu <strong>Run → 🐞 Log Level</strong> controls log verbosity:</p>
 <table>
 <thead>
 <tr>
@@ -213,6 +223,7 @@
 </tr>
 </tbody>
 </table>
+<p>The "🔄 Background / 🔵 Foreground" label in the status bar is clickable to switch input mode. If a script behaves unexpectedly, enable <strong>Run → 🔍 Diagnostic Mode</strong> to record the run area, then replay it in <strong>📼 Diagnostics Library</strong> (<code>Ctrl+Shift+D</code>). While diagnostics are on, a red "🔍 Diagnosing" label stays in the status bar — <strong>click it to turn diagnostics off</strong> (so recording doesn't keep filling the disk). This setting persists across restarts: if you see the label after a restart, diagnostics are still on.</p>
 <hr />
 <h2 id="5-floating-control-panel">5. Floating Control Panel</h2>
 <p>When a script is running, a floating control panel appears (always on top, draggable):</p>
@@ -267,8 +278,8 @@
 <p>Simply click the <strong>[ Calibrate ]</strong> button again to re-select the area.</p>
 <p><strong>I filled in the wrong value in config — how do I reset?</strong></p>
 <p>For text fields, click <strong>[Restore Default]</strong> to revert to the designer's example. For images, click <strong>[Clear]</strong> and re-select.</p>
-<p><strong>The indicator keeps showing 🔴?</strong></p>
-<p>The run area hasn't been calibrated yet. Complete the calibration first.</p>
+<p><strong>The Run Area card title shows "· Needs Calibration"?</strong></p>
+<p>The run area hasn't been calibrated, or the calibration box extends off-screen. Click <strong>[ Calibrate Run Area ]</strong> in the card and select again before running.</p>
 <p><strong>The script is clicking at the wrong position?</strong></p>
 <p>The run area calibration might be inaccurate. Try recalibrating. If the problem persists, contact the script's designer.</p>
 <p><strong>What's the difference between Background and Foreground mode?</strong></p>
