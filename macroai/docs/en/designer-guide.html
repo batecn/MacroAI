@@ -93,9 +93,11 @@
   <a href="#debugging-tools" class="toc-h3">Debugging Tools</a>
   <a href="#settings" class="toc-h3">Settings</a>
 <a href="#9-interface-reference" class="toc-h2">9. Interface Reference</a>
-  <a href="#toolbar" class="toc-h3">Toolbar</a>
-  <a href="#status-bar" class="toc-h3">Status Bar</a>
-  <a href="#10-tabs" class="toc-h3">10 Tabs</a>
+  <a href="#top-bar-48px" class="toc-h3">Top Bar (48px)</a>
+  <a href="#design-rail-node-library" class="toc-h3">Design Rail & Node Library</a>
+  <a href="#run-page-session-log" class="toc-h3">Run Page & Session Log</a>
+  <a href="#status-bar-26px" class="toc-h3">Status Bar (26px)</a>
+  <a href="#10-work-pages" class="toc-h3">10 Work Pages</a>
   <a href="#floating-control-panel" class="toc-h3">Floating Control Panel</a>
   <a href="#system-tray" class="toc-h3">System Tray</a>
   <a href="#keyboard-shortcuts" class="toc-h3">Keyboard Shortcuts</a>
@@ -115,7 +117,7 @@
 <h2 id="2-quick-start">2. Quick Start</h2>
 <p>MacroAI organizes all content (nodes, scripts, images, recorded macros, etc.) into <strong>projects</strong>, so you must create a project first.</p>
 <h3 id="21-create-a-new-project">2.1 Create a New Project</h3>
-<p>Click menu <strong>Project → New</strong> (or press <code>Ctrl+N</code>):</p>
+<p>Click the top bar <strong>Project capsule → New</strong> (or press <code>Ctrl+N</code>):</p>
 <ol>
 <li>The first time you use it, you'll be prompted to choose a <strong>working directory</strong> (where project files are stored)</li>
 <li>Enter a project name</li>
@@ -124,23 +126,23 @@
 <li><strong>Custom Selection</strong>: drag to select a window or region</li>
 </ol>
 <h3 id="22-interface-overview">2.2 Interface Overview</h3>
-<p>The main window has <strong>10 tabs</strong>:</p>
+<p>Design mode has a <strong>56px icon rail</strong> on the left for the 10 work pages (<code>Ctrl+1</code>~<code>Ctrl+0</code> shortcuts are preserved; hover for names and shortcuts):</p>
 <table>
 <thead>
 <tr>
-<th>Tab</th>
+<th>Page</th>
 <th>Shortcut</th>
 <th>Purpose</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Node Editor</strong></td>
+<td><strong>Flow (Node Editor)</strong></td>
 <td><code>Ctrl+1</code></td>
 <td>Visual drag-and-drop workflow builder (most used)</td>
 </tr>
 <tr>
-<td><strong>Code Preview</strong></td>
+<td><strong>Code (Code Preview)</strong></td>
 <td><code>Ctrl+2</code></td>
 <td>View auto-generated Lua scripts (read-only)</td>
 </tr>
@@ -150,7 +152,7 @@
 <td>Define variables used in scripts</td>
 </tr>
 <tr>
-<td><strong>Image Manager</strong></td>
+<td><strong>Images (Image Manager)</strong></td>
 <td><code>Ctrl+4</code></td>
 <td>Manage template images (upload/screenshot)</td>
 </tr>
@@ -160,7 +162,7 @@
 <td>Manage reusable sub-workflows</td>
 </tr>
 <tr>
-<td><strong>Custom Actions</strong></td>
+<td><strong>Actions (Custom Actions)</strong></td>
 <td><code>Ctrl+6</code></td>
 <td>Bind functions to floating panel buttons</td>
 </tr>
@@ -172,7 +174,7 @@
 <tr>
 <td><strong>Regions</strong></td>
 <td><code>Ctrl+8</code></td>
-<td>Manage named regions</td>
+<td>Manage named regions and the run area library</td>
 </tr>
 <tr>
 <td><strong>User Config</strong></td>
@@ -186,7 +188,8 @@
 </tr>
 </tbody>
 </table>
-<p>The toolbar contains, left to right: <strong>🔧 Design Mode / 🏃 Run Mode</strong> as a segmented pair of checkable buttons (the active mode stays highlighted), <strong>▶ Run</strong>, <strong>■ Stop</strong>, and <strong>🎬 Record Script</strong>. Background/Foreground, 🔴 Click Marker, and 🐞 Log Level are low-frequency tuning options that now live in the <strong>Run(R)</strong> menu, not on the toolbar.</p>
+<p>The <strong>Flow</strong> page also shows a <strong>collapsible node library</strong> on its left (expanded by default, draggable to narrow or collapsible into a 56px icon rail, width remembered; hidden on other pages). The design header shows the page title, step count / design area / coordinate strategy summary, and a <strong>Record Script</strong> button. Enable <strong>Classic Tabs</strong> in the App menu to switch back to the traditional tab bar.</p>
+<p>The 48px top bar contains, left to right, the <strong>App menu</strong> (brand logo: View, Settings, Help, Exit), the <strong>Project capsule</strong> (New / Open / Import / Export / Recent Projects), and <strong>Project Tools</strong> (Run / Stop, Calibrate / Auto-Recognize, Background Mode, Click Marker, Diagnostic Mode, Log Level, Diagnostics Library, Record Script, Project Settings), a centered <strong>Design / Run</strong> segmented switch, a context primary button (<strong>Run F5</strong> in Design mode; hidden in Run mode), and custom window controls. Press <code>Alt</code> to temporarily show the classic menu bar.</p>
 <h3 id="23-record-play-back-a-macro">2.3 Record &amp; Play Back a Macro</h3>
 <p>Recording is the fastest way to create a macro — record first, then refine:</p>
 <ol>
@@ -230,28 +233,28 @@
 </tr>
 <tr>
 <td>Interface</td>
-<td>10 design tabs + full menu/toolbar</td>
-<td>Project info + area calibration + personalized config + run button</td>
+<td>56px icon rail (10 pages) + collapsible node library + 48px top bar</td>
+<td>Header + left column (pre-run checklist / diagnostics / parameters / description) + right column (run control / run area / session status)</td>
 </tr>
 <tr>
 <td>Configuration</td>
 <td>Project settings dialog</td>
-<td>Embedded in main window, auto-save</td>
+<td>Embedded in the run page, auto-save</td>
 </tr>
 <tr>
 <td>Status Prompts</td>
 <td>None (designer knows the project)</td>
-<td>Card title badges ("· Needs Calibration" on the area card, "· N defaults" on the parameter card)</td>
+<td>Header capsule, "· Needs Calibration" on the Run Area card, "· N defaults" on the Parameter Settings card</td>
 </tr>
 <tr>
 <td>Log Levels</td>
 <td>Simple Debug / Trace Debug / Full Debug (3 levels)</td>
-<td>Simple Debug / Trace Debug / Full Debug (3 levels)</td>
+<td>Simple Debug / Trace Debug / Full Debug (3 levels; shared session log)</td>
 </tr>
 </tbody>
 </table>
 <h3 id="32-switching">3.2 Switching</h3>
-<p>The two side-by-side checkable buttons on the left of the toolbar, <strong>🔧 Design Mode</strong> and <strong>🏃 Run Mode</strong>, switch modes with one click. The active mode stays highlighted, and both modes are always visible.</p>
+<p>The centered <strong>Design / Run</strong> segmented control in the top bar switches modes with one click. The active mode stays highlighted, and you can switch freely even while a run is in progress without stopping it.</p>
 <ul>
 <li><strong>New project</strong> → defaults to Design mode</li>
 <li><strong>Import normal project</strong> → restores last used mode</li>
@@ -260,20 +263,22 @@
 <h3 id="33-design-mode-creating-scripts">3.3 Design Mode (Creating Scripts)</h3>
 <p>Design mode provides full editing capabilities:</p>
 <ul>
-<li>10 tabs covering node editing, code, variables, images, functions, custom actions, macros, regions, user config, and tasks</li>
-<li>Menu <strong>Project → Project Settings</strong> (<code>Ctrl+Shift+S</code>) opens the settings dialog</li>
-<li><strong>▶ Run</strong> button is available (for designer testing)</li>
-<li>Run logs appear in the output area below the <strong>Code Preview</strong> tab (not a separate window)</li>
+<li>10 work pages via the left 56px icon rail (switch back to <strong>Classic Tabs</strong> in the App menu); the Flow page includes a collapsible node library</li>
+<li>Top bar <strong>Project Tools → Project Settings</strong> (<code>Ctrl+Shift+S</code>) opens the settings dialog</li>
+<li>Work logs appear in the <strong>Session Log</strong> dock shared by Design and Run modes at the bottom of the workspace, not only under Code Preview</li>
 </ul>
 <h3 id="34-run-mode-end-user-view">3.4 Run Mode (End User View)</h3>
-<p>Run mode provides a streamlined interface for end users, hiding all editing tools:</p>
+<p>Run mode provides a streamlined two-column interface for end users, hiding all editing tools (collapses to one column on narrow windows):</p>
 <ul>
-<li><strong>Project Info Card</strong>: shows project name, design resolution, and coordinate strategy</li>
-<li><strong>Run Area Card</strong>: prominently displays run area status with calibrate/auto-recognize buttons (expanded before runs, collapsible)</li>
-<li><strong>Parameter Settings Card</strong>: end users fill in the config variables defined by the designer (see Chapter 5)</li>
-<li><strong>Project Description</strong>: the description written by the designer, in a collapsed row at the bottom</li>
-<li><strong>Status Badges</strong>: the Run Area card title shows "· Needs Calibration" when needed; the Parameter Settings card title shows "· N defaults". There is no separate toolbar indicator</li>
-<li><strong>Run Log</strong>: collapsible bottom panel, auto-expands during execution</li>
+<li><strong>Header</strong>: project name, description, design resolution, and coordinate strategy; status capsule and <strong>[ Log ]</strong> button on the right</li>
+<li><strong>Pre-run Checklist (left)</strong>: checks window placement, run area, and parameters, with quick calibrate/auto-recognize shortcuts</li>
+<li><strong>Diagnostics Card (left)</strong>: recent diagnostic records with one-click replay</li>
+<li><strong>Parameter Settings Card (left)</strong>: end users fill in the config variables defined by the designer (see Chapter 5)</li>
+<li><strong>Project Description (left, collapsed)</strong>: description written by the designer</li>
+<li><strong>Run Control Card (right)</strong>: pre-run checklist, the inline <strong>[ Start Run / Stop All ]</strong> primary button, and Diagnostic Mode / Click Marker switches</li>
+<li><strong>Run Area Card (right)</strong>: area dropdown, Calibrate / Auto-Recognize / Add buttons, reference image; shows "· Needs Calibration" when off-screen</li>
+<li><strong>Session Status Card (right)</strong>: current run state description and <strong>Open Diagnostics</strong> entry</li>
+<li><strong>Session Log</strong>: docked at the bottom of the workspace, shared with Design mode, auto-expands during execution</li>
 </ul>
 <h3 id="35-distribution-package">3.5 Distribution Package</h3>
 <p>When exporting, a designer can choose to <strong>mark as distribution package</strong>:</p>
@@ -556,7 +561,7 @@ User Config
 <hr />
 <h2 id="6-export-distribution">6. Export &amp; Distribution</h2>
 <h3 id="61-export-project">6.1 Export Project</h3>
-<p>Click menu <strong>Project → Export</strong> (<code>Ctrl+E</code>):</p>
+<p>Click the top bar <strong>Project capsule → Export</strong> (<code>Ctrl+E</code>):</p>
 <ol>
 <li>Choose the export path — the project is exported as a <code>.macroai</code> package</li>
 <li>Enter a version number</li>
@@ -641,7 +646,7 @@ User Config
 [Notification] Operation completed (3s)
 [Wait Change] ✓ Detected 3 changes
 </code></pre>
-<p>In Design mode, logs appear in the output area below the <strong>Code Preview</strong> tab. In Run mode, logs appear in a collapsible bottom panel in the main window — auto-expanding during execution and collapsible when idle.</p>
+<p>Design and Run modes share the <strong>Session Log</strong> dock at the bottom of the workspace — switching modes never clears it. Its header provides the three-level selector, collapse/expand, and a <strong>More</strong> menu (Clear, Copy All, font size). It auto-expands during execution and can be collapsed when idle.</p>
 <hr />
 <h2 id="8-advanced-features">8. Advanced Features</h2>
 <h3 id="functions-custom-actions">Functions &amp; Custom Actions</h3>
@@ -697,14 +702,14 @@ User Config
 <li><strong>Coordinate Strategy</strong>: determines how coordinates are mapped from design area to run area</li>
 </ul>
 <h4 id="coordinate-strategy">Coordinate Strategy</h4>
-<p>Switch in <strong>Project → Project Settings → Region Settings</strong> (<code>Ctrl+Shift+S</code>):</p>
+<p>Switch in <strong>Project Tools → Project Settings → Region Settings</strong> (<code>Ctrl+Shift+S</code>):</p>
 <ul>
 <li><strong>Uniform Scaling (uniform)</strong> — games, full-screen apps: coordinates scale by the proportional size of design/run areas. During calibration, drag-select freely — the selection box automatically locks to the design area's aspect ratio</li>
 <li><strong>Pan Adaptation (desktop)</strong> — browsers, Office windows: coordinates shift only by translation, no scaling. During calibration, select the run area's position and size freely</li>
 </ul>
 <p>Switching strategies changes how all existing coordinate points are interpreted. A warning is shown, and you may need to re-adjust existing coordinate points.</p>
 <h4 id="calibrating-the-run-area">Calibrating the Run Area</h4>
-<p>When a script is created at one resolution but needs to run at another (or the window position changes), click <strong>Project → Project Settings → Region Settings → Calibrate</strong> (or menu <strong>Run → Calibrate Run Area</strong>) to re-set the run area:</p>
+<p>When a script is created at one resolution but needs to run at another (or the window position changes), click <strong>Project Tools → Project Settings → Region Settings → Calibrate</strong> (or top bar <strong>Project Tools → Calibrate Run Area</strong>) to re-set the run area:</p>
 <ol>
 <li>If the design area is <strong>Full Screen</strong>: the run area is automatically set to the current full screen — no manual selection needed</li>
 <li>If the design area is <strong>Custom Selection</strong>:</li>
@@ -717,7 +722,7 @@ User Config
 <h4 id="auto-recognizing-the-run-area">Auto-Recognizing the Run Area</h4>
 <p>Rather than selecting manually, the app can auto-recognize the run area on the current screen based on the project's template images:</p>
 <ul>
-<li>Three entries: menu <strong>Run → Auto-Recognize Run Area</strong>, <strong>Project → Project Settings → Region Settings</strong>, and the Regions tab's <strong>⌖ Auto-Recognize to Library</strong> (saves directly to the run area library)</li>
+<li>Three entries: top bar <strong>Project Tools → Auto-Recognize Run Area</strong>, <strong>Project Tools → Project Settings → Region Settings</strong>, and the Regions page's <strong>⌖ Auto-Recognize to Library</strong> (saves directly to the run area library)</li>
 <li>Low-confidence results show a warning; verify them manually</li>
 <li>The recognized result can be used to calibrate the run area, or saved as a run area library entry</li>
 </ul>
@@ -732,13 +737,13 @@ User Config
 <p>Run area entries can be referenced by <strong>custom actions</strong> and the Image Manager's <strong>match tests</strong> — when the same project runs in multiple windows (multi-instance), each action can use its own run area.</p>
 <h3 id="debugging-tools">Debugging Tools</h3>
 <ul>
-<li><strong>🔴 Click Marker</strong> (menu <strong>Run</strong>): when enabled, a red dot appears at each click position (disappears after 0.5s) for verifying coordinates</li>
-<li><strong>Log Level Control</strong> (menu <strong>Run → 🐞 Log Level</strong>): switch between Simple Debug/Trace Debug/Full Debug</li>
-<li><strong>🔍 Diagnostic Mode</strong> (menu <strong>Run</strong>): records the run area video and full logs; replay them later via <strong>📼 Diagnostics Library</strong> (<code>Ctrl+Shift+D</code>)</li>
+<li><strong>🔴 Click Marker</strong> (top bar <strong>Project Tools</strong>): when enabled, a red dot appears at each click position (disappears after 0.5s) for verifying coordinates</li>
+<li><strong>Log Level Control</strong> (top bar <strong>Project Tools → 🐞 Log Level</strong>): switch between Simple Debug/Trace Debug/Full Debug</li>
+<li><strong>🔍 Diagnostic Mode</strong> (top bar <strong>Project Tools</strong>): records the run area video and full logs; replay them later via <strong>📼 Diagnostics Library</strong> (<code>Ctrl+Shift+D</code>)</li>
 <li><strong>Log Output</strong> node: write custom log messages at key steps</li>
 </ul>
 <h3 id="settings">Settings</h3>
-<p>Click menu <strong>Project → Settings</strong> (<code>Ctrl+,</code>) to open the settings panel:</p>
+<p>Click the top bar <strong>App menu → Settings</strong> (<code>Ctrl+,</code>) to open the settings panel:</p>
 <ul>
 <li><strong>Working Directory</strong>: default location for project files</li>
 <li><strong>Interface Language</strong>: 中文 / English</li>
@@ -747,46 +752,52 @@ User Config
 </ul>
 <hr />
 <h2 id="9-interface-reference">9. Interface Reference</h2>
-<h3 id="toolbar">Toolbar</h3>
-<pre><code>[ 🔧 Design Mode ] [ 🏃 Run Mode ]   [▶ Run] [■ Stop]   [🎬 Record Script]
+<h3 id="top-bar-48px">Top Bar (48px)</h3>
+<pre><code>[ MacroAI ▾ ] [ Project capsule ▾ ] [ 🔧 ]  ···  [ Design | Run ] [ ▶ Run F5 ] [ — □ × ]
 </code></pre>
 <ul>
-<li><strong>Mode Switch</strong>: two side-by-side checkable buttons; click the target mode, which stays highlighted</li>
-<li><strong>Run/Stop</strong>: execute or terminate the current project</li>
-<li><strong>Record Script</strong>: start visual script recording (Design mode only)</li>
+<li><strong>App menu</strong> (brand logo): View ▸ (10 work pages + <strong>Classic Tabs</strong> toggle), Settings (<code>Ctrl+,</code>), Help ▸ (Designer Guide / User Guide / API Reference / FAQ / About), Exit</li>
+<li><strong>Project capsule</strong>: New, Open, Import, Export, Recent Projects, Restore Built-in Samples, etc.</li>
+<li><strong>Project Tools</strong>: Run / Stop, Calibrate Run Area / Auto-Recognize Run Area, 🔄 Background Mode, 🔴 Click Marker, 🔍 Diagnostic Mode, 🐞 Log Level ▸, 📼 Diagnostics Library (<code>Ctrl+Shift+D</code>), Record Script, Project Settings (<code>Ctrl+Shift+S</code>)</li>
+<li><strong>Mode Switch</strong>: centered <strong>Design / Run</strong> segmented control; the active mode stays highlighted</li>
+<li><strong>Context Primary Button</strong>: <strong>Run F5</strong> in Design mode; hidden in Run mode, where the primary button lives in the Run Control card</li>
+<li><strong>Window Controls</strong>: minimize / maximize-restore / close. Press <code>Alt</code> to temporarily show the classic menu bar</li>
 </ul>
-<p>The following low-frequency options live in the <strong>Run(R)</strong> menu, not on the toolbar:</p>
+<h3 id="design-rail-node-library">Design Rail &amp; Node Library</h3>
 <ul>
-<li><strong>🔄 Background Mode</strong>: switch input simulation mode (also toggleable via the status-bar "Background/Foreground" label)</li>
-<li><strong>🔴 Click Marker</strong>: show red dots at click positions</li>
-<li><strong>🐞 Log Level</strong>: submenu controlling log verbosity (Simple Debug / Trace Debug / Full Debug)</li>
-<li><strong>🔍 Diagnostic Mode / 📼 Diagnostics Library</strong>: record run-area video and full logs, then replay to locate issues (<code>Ctrl+Shift+D</code>)</li>
-<li><strong>Calibrate Run Area / Auto-Recognize Run Area</strong></li>
+<li><strong>56px icon rail</strong>: 10 pages in two groups (Flow / Code / Images / Functions / Actions / Variables / Regions, and Tasks / User Config / Macro Manager); hover shows names and shortcuts. Enable <strong>Classic Tabs</strong> in App menu → View to restore the traditional tab bar</li>
+<li><strong>Collapsible Node Library</strong>: shown only on the Flow page; expanded by default, draggable (200–380px, snaps on narrow drag) or collapsible into a 56px icon rail, with width and state remembered</li>
+<li><strong>Design Header</strong>: page title, step count / design area / coordinate strategy summary, and a <strong>Record Script</strong> button</li>
 </ul>
-<p>Run mode status is now shown as card title badges ("· Needs Calibration" on the area card, "· N defaults" on the parameter card). There is no separate config completeness indicator on the toolbar.</p>
-<h3 id="status-bar">Status Bar</h3>
-<p>The bottom status bar always shows the run state (e.g. "▶ Running" / "⏹ Stopped") plus two clickable labels:</p>
+<h3 id="run-page-session-log">Run Page &amp; Session Log</h3>
 <ul>
-<li><strong>🔄 Background / 🔵 Foreground</strong>: click to switch input simulation mode (same as menu <strong>Run → Background Mode</strong>)</li>
-<li><strong>🔍 Diagnosing</strong>: shown in red while Diagnostic Mode is on, as a reminder that recording is still active. <strong>Click the label to turn diagnostics off</strong> (same as toggling menu <strong>Run → 🔍 Diagnostic Mode</strong>). The setting persists across restarts — if this label is still shown after a restart, diagnostics are still on</li>
+<li><strong>Run Page</strong>: header + left column (pre-run checklist / diagnostics / parameters / description) + right column (run control / run area / session status); collapses to one column on narrow windows. Status is shown via the header capsule and card title badges ("· Needs Calibration" on the Run Area card, "· N defaults" on the Parameter Settings card)</li>
+<li><strong>Session Log</strong>: a single dock shared by Design and Run modes at the bottom of the workspace; its header offers the three-level selector, collapse/expand, and a <strong>More</strong> menu (Clear, Copy All, font size)</li>
 </ul>
-<h3 id="10-tabs">10 Tabs</h3>
+<h3 id="status-bar-26px">Status Bar (26px)</h3>
+<p>The left side shows a save-status dot and "Ready / Unsaved changes / Auto-saved" text. The right side shows the run-state capsule, debug level, region size, and clickable labels as needed:</p>
+<ul>
+<li><strong>🔄 Background / 🔵 Foreground</strong>: click to switch input simulation mode (same as top bar <strong>Project Tools → Background Mode</strong>)</li>
+<li><strong>🔍 Diagnosing</strong>: shown in red while Diagnostic Mode is on, as a reminder that recording is still active. <strong>Click the label to turn diagnostics off</strong> (same as toggling top bar <strong>Project Tools → 🔍 Diagnostic Mode</strong>). The setting persists across restarts — if this label is still shown after a restart, diagnostics are still on</li>
+<li><strong>● Click Marker</strong>: shown while Click Marker is on; click to turn it off</li>
+</ul>
+<h3 id="10-work-pages">10 Work Pages</h3>
 <table>
 <thead>
 <tr>
-<th>Tab</th>
+<th>Page</th>
 <th>Shortcut</th>
 <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Node Editor</td>
+<td>Flow (Node Editor)</td>
 <td><code>Ctrl+1</code></td>
 <td>Visual node editor, drag-and-drop workflow builder</td>
 </tr>
 <tr>
-<td>Code Preview</td>
+<td>Code (Code Preview)</td>
 <td><code>Ctrl+2</code></td>
 <td>Auto-generated Lua script, read-only</td>
 </tr>
@@ -796,7 +807,7 @@ User Config
 <td>Define variable names, types, and default values</td>
 </tr>
 <tr>
-<td>Image Manager</td>
+<td>Images (Image Manager)</td>
 <td><code>Ctrl+4</code></td>
 <td>Upload/screenshot template images</td>
 </tr>
@@ -806,7 +817,7 @@ User Config
 <td>Create reusable sub-workflow functions</td>
 </tr>
 <tr>
-<td>Custom Actions</td>
+<td>Actions (Custom Actions)</td>
 <td><code>Ctrl+6</code></td>
 <td>Bind functions to floating panel buttons</td>
 </tr>
